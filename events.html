@@ -4,10 +4,10 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>3Steez Events | Live Residencies & Upcoming Shows — Ann Arbor & Detroit</title>
-<meta name="description" content="3Steez holds weekly residencies at Alley Bar, Rabbit Hole, and LIVE Nightclub in Ann Arbor. Click any flyer for event details and Instagram reels."/>
+<meta name="description" content="3Steez holds weekly residencies at Alley Bar and LIVE Nightclub in Ann Arbor, plus guest spots and one-off nights around the city. Click any flyer for event details and reels."/>
 <meta name="keywords" content="3Steez events, Ann Arbor DJ events, Wayback Wednesday, A2 After Work Party, The Re:Up"/>
 <meta property="og:title" content="3Steez Events | Live Residencies & Upcoming Shows — Ann Arbor & Detroit"/>
-<meta property="og:description" content="3Steez holds weekly residencies at Alley Bar, Rabbit Hole, and LIVE Nightclub in Ann Arbor. Click any flyer for event details and Instagram reels."/>
+<meta property="og:description" content="3Steez holds weekly residencies at Alley Bar and LIVE Nightclub in Ann Arbor, plus guest spots and one-off nights around the city. Click any flyer for event details and reels."/>
 <meta property="og:image" content="https://www.3steez.com/assets/3steez-live-hero.jpg"/>
 <meta property="og:type" content="website"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -478,7 +478,7 @@ footer{background:var(--deep);border-top:1px solid var(--border);padding:5rem 3r
       </div>
       <div class="ev-card" onclick="openEvent(1)">
         <img src="flyer-afterwork-2026-09.jpg" alt="A2 After Work Party"/>
-        <div class="ev-ov"><div class="ev-status on">First Friday of the Month</div><div class="ev-title">A2 After Work Party</div><div class="ev-venue">The Rabbit Hole &mdash; Ann Arbor</div><div class="ev-cta-sm">View Details &rarr;</div></div>
+        <div class="ev-ov"><div class="ev-status up">Returning Soon</div><div class="ev-title">A2 After Work Party</div><div class="ev-venue">New Venue Announcement Coming</div><div class="ev-cta-sm">View Details &rarr;</div></div>
       </div>
       <div class="ev-card" onclick="openEvent(2)">
         <img src="flyer-reup-2026-09.jpg" alt="The Re:Up"/>
@@ -487,6 +487,21 @@ footer{background:var(--deep);border-top:1px solid var(--border);padding:5rem 3r
     </div>
   </div>
 </div>
+
+<!-- UPCOMING ONE-OFFS (added 2026-12-13): dated specials that are not part of
+     the standing residency calendar. Same card and popup as the rows around it.
+     Hidden entirely until UPCOMING has entries; move an entry into PAST once the
+     night has happened and there is a recap. -->
+<section id="upSection" style="padding:5rem 0 1rem;display:none">
+  <div style="max-width:1240px;margin:0 auto;padding:0 3rem 1.5rem" class="rv">
+    <div class="stag">On the Calendar</div>
+    <h2 class="sh" style="font-size:2.1rem;margin:.4rem 0 0">Special <em>Nights</em></h2>
+    <p style="color:var(--muted);font-size:.9rem;line-height:1.8;max-width:540px;margin:.5rem 0 0">One-off parties and holiday nights outside the standing calendar. Click any flyer for the details and the RSVP.</p>
+  </div>
+  <div class="ev-scroll-wrap" id="upScroll">
+    <div class="ev-grid" id="upGrid"></div>
+  </div>
+</section>
 
 <!-- RECENT NIGHTS — same card and popup as the residencies above, but for
      nights that already happened. Hidden entirely until PAST has entries. -->
@@ -514,6 +529,7 @@ footer{background:var(--deep);border-top:1px solid var(--border);padding:5rem 3r
       <div class="ev-modal-title" id="evMTitle"></div>
       <div class="ev-modal-venue" id="evMVenue"></div>
       <div id="evMDetails"></div>
+      <a class="vibe-btn" id="evRsvp" href="#" target="_blank" rel="noopener" style="display:none;text-align:center;text-decoration:none">&#127881; RSVP / Get Details</a>
       <button class="vibe-btn" id="vibeBtn" onclick="showReel()">&#127909; Watch the Vibe</button>
     </div>
   </div>
@@ -531,12 +547,12 @@ var EVENTS=[
   {img:'flyer-wayback-2026-09.jpg',status:'Every Wednesday',title:'Wayback Wednesday',
     video:'reel-wayback-2026-10.mp4',poster:'reel-wayback-2026-10-poster.jpg',
     venue:'Alley Bar &mdash; Ann Arbor',statusClass:'on',
-    details:[{l:'Venue',v:'Alley Bar, 112 W. Michigan Ave &mdash; Ann Arbor, MI'},{l:'Hosted By',v:'3Steez'},{l:'Special Guest',v:'Buff1 of AML joins the 3rd Wednesday of every month'},{l:'Schedule',v:'Every Wednesday'},{l:'Hours',v:'9PM &ndash; 1AM'},{l:'Cover',v:'No Cover'},{l:'Vibe',v:'Throwback 80s-2000s'},{l:'Follow',v:'@getpropsoverhere'}],
+    details:[{l:'Venue',v:'Alley Bar, 112 W. Liberty St &mdash; Ann Arbor, MI'},{l:'Hosted By',v:'3Steez'},{l:'Special Guest',v:'Buff1 of AML joins the 3rd Wednesday of every month'},{l:'Schedule',v:'Every Wednesday'},{l:'Hours',v:'9PM &ndash; 1AM'},{l:'Cover',v:'No Cover'},{l:'Vibe',v:'Throwback 80s-2000s'},{l:'Follow',v:'@getpropsoverhere'}],
     reel:null},
-  {img:'flyer-afterwork-2026-09.jpg',status:'First Friday of the Month',title:'A2 After Work Party',
+  {img:'flyer-afterwork-2026-09.jpg',status:'Returning Soon',title:'A2 After Work Party',
     video:'reel-afterwork-2026-10.mp4',poster:'reel-afterwork-2026-10-poster.jpg',wide:true,
-    venue:'The Rabbit Hole &mdash; Ann Arbor',statusClass:'on',
-    details:[{l:'Venue',v:'The Rabbit Hole, 210 S. 1st St &mdash; Ann Arbor, MI'},{l:'Hosted By',v:'3Steez &mdash; Resident Host/DJ'},{l:'Schedule',v:'First Friday of Every Month'},{l:'Doors',v:'9PM'},{l:'Genre',v:'Hip-Hop &middot; R&B &middot; House &middot; Afrobeats & Remixes'},{l:'Cover',v:'$5'},{l:'Admission',v:'21+'},{l:'Follow',v:'@getpropsoverhere'}],
+    venue:'New Venue Announcement Coming',statusClass:'up',
+    details:[{l:'Hosted By',v:'3Steez &mdash; Host/DJ'},{l:'The Night',v:'Grown-folks after-work party &mdash; drinks, food and a dance floor straight off the work week'},{l:'Genre',v:'Hip-Hop &middot; R&B &middot; House &middot; Afrobeats & Remixes'},{l:'Status',v:'Between venues &mdash; new home being lined up now'},{l:'Bookings',v:'Venues and partners, get at us through the booking page'},{l:'Follow',v:'@getpropsoverhere'}],
     reel:null},
   {img:'flyer-reup-2026-09.jpg',status:'2nd Saturdays',title:'The Re:Up &mdash; Throwback R&B',
     video:'reel-reup-2026-10.mp4',poster:'reel-reup-2026-10-poster.jpg',
@@ -551,6 +567,41 @@ var EVENTS=[
 // post that is itself both the flyer and the recap only needs `reel`, with its
 // thumbnail saved locally as the card image. Add entries as they come in; the
 // section stays hidden while this is empty.
+// Upcoming one-off nights. Same object shape as EVENTS/PAST. Each entry needs a
+// flyer (img) and, where there is one, an `rsvp` link that renders as a button in
+// the popup. Clear entries out and re-add them under PAST once the night is done.
+var UPCOMING=[
+  {img:'flyer-wreckthehalls-2026-12.jpg',status:'Wednesday, December 16, 2026',statusClass:'up',
+    title:'Wreck The Halls',venue:'Alley Bar &mdash; Ann Arbor',
+    details:[{l:'Venue',v:'Alley Bar, 112 W. Liberty St &mdash; Ann Arbor, MI'},
+             {l:'Date',v:'Wednesday, December 16, 2026'},
+             {l:'Hours',v:'9PM &ndash; 1AM'},
+             {l:'Sounds By',v:'Buff1 + 3Steez'},
+             {l:'The Night',v:'Wayback Wednesday goes full holiday &middot; holiday gear encouraged'},
+             {l:'Cover',v:'No Cover &middot; 21+'},
+             {l:'Follow',v:'@getpropsoverhere'}],
+    rsvp:'https://luma.com/ba5bpto5',video:null,reel:null},
+  {img:'flyer-homeholidays-2026-12.jpg',status:'Wednesday, December 23, 2026',statusClass:'up',
+    title:'Home For The Holidays',venue:'Alley Bar &mdash; Ann Arbor',
+    details:[{l:'Venue',v:'Alley Bar, 112 W. Liberty St &mdash; Ann Arbor, MI'},
+             {l:'Date',v:'Wednesday, December 23, 2026'},
+             {l:'Hours',v:'9PM &ndash; 1AM'},
+             {l:'Sounds By',v:'3Steez & Friends'},
+             {l:'The Night',v:'Christmas Eve Eve edition &middot; everybody back in town for the holidays'},
+             {l:'Cover',v:'No Cover &middot; 21+'},
+             {l:'Follow',v:'@getpropsoverhere'}],
+    rsvp:'https://luma.com/fsduj3gq',video:null,reel:null},
+  {img:'flyer-nye-2026-12.jpg',status:'Thursday, December 31, 2026',statusClass:'up',
+    title:'New Year&rsquo;s Eve',venue:'Good Time Charley&rsquo;s &mdash; Ann Arbor',
+    details:[{l:'Venue',v:'Good Time Charley&rsquo;s, 1140 S. University Ave &mdash; Ann Arbor, MI'},
+             {l:'Date',v:'Thursday, December 31, 2026'},
+             {l:'Doors',v:'5PM &ndash; 2AM'},
+             {l:'Guest DJ',v:'3Steez'},
+             {l:'Ball Drop',v:'Midnight'},
+             {l:'Cover',v:'Free till 10PM &middot; $10 after &middot; 21+'}],
+    rsvp:'https://luma.com/c32qer4w',video:null,reel:null}
+];
+
 var PAST=[
   {img:'flyer-cantina-2026-09.jpg',status:'Saturday, September 26, 2026',
     title:'Cantina &mdash; Saturday Night',venue:'Cantina &mdash; Ann Arbor',
@@ -572,27 +623,37 @@ var PAST=[
     video:'reel-ranch-2026-10.mp4',poster:'reel-ranch-2026-10-poster.jpg',reel:null}
 ];
 
-(function(){
-  var sec=document.getElementById('pastSection'),g=document.getElementById('pastGrid');
-  if(!sec||!g||!PAST.length)return;
-  PAST.forEach(function(p,i){
+// One renderer for both secondary rows. `opener` is the global function name the
+// card calls, `cls` the extra card class, and `cta` builds the link label.
+function renderRow(list,secId,gridId,opener,cls,cta){
+  var sec=document.getElementById(secId),g=document.getElementById(gridId);
+  if(!sec||!g||!list.length)return;
+  list.forEach(function(p,i){
     var c=document.createElement('div');
-    c.className='ev-card past';
-    c.setAttribute('onclick','openPast('+i+')');
+    c.className='ev-card'+(cls?' '+cls:'');
+    c.setAttribute('onclick',opener+'('+i+')');
     c.innerHTML='<img src="'+p.img+'" alt="'+String(p.title).replace(/&[a-z]+;/g,' ')+'" loading="lazy"/>'+
-                '<div class="ev-ov"><div class="ev-status">'+p.status+'</div>'+
+                '<div class="ev-ov"><div class="ev-status'+(p.statusClass?' '+p.statusClass:'')+'">'+p.status+'</div>'+
                 '<div class="ev-title">'+p.title+'</div>'+
                 '<div class="ev-venue">'+p.venue+'</div>'+
-                '<div class="ev-cta-sm">'+((p.video||p.reel)?'Watch Recap':'View Details')+' &rarr;</div></div>';
+                '<div class="ev-cta-sm">'+cta(p)+' &rarr;</div></div>';
     g.appendChild(c);
   });
   sec.style.display='';
-})();
+}
+
+renderRow(UPCOMING,'upSection','upGrid','openUp','',function(p){
+  return p.rsvp?'RSVP':'View Details';
+});
+renderRow(PAST,'pastSection','pastGrid','openPast','past',function(p){
+  return (p.video||p.reel)?'Watch Recap':'View Details';
+});
 
 var curIdx=0,curList=EVENTS;
 
 function openEvent(i){ openFrom(EVENTS,i); }
 function openPast(i){ openFrom(PAST,i); }
+function openUp(i){ openFrom(UPCOMING,i); }
 
 // Both rows use the same popup. curList/curIdx remember which entry is open so
 // showReel() can find it when the recap is an Instagram embed rather than a file.
@@ -615,6 +676,8 @@ function openFrom(list,i){
   // the Instagram embeds still need a click, so they keep the button.
   var vb=document.getElementById('vibeBtn');
   vb.style.display=(ev.reel&&!ev.video)?'block':'none';
+  var rs=document.getElementById('evRsvp');
+  if(ev.rsvp){rs.href=ev.rsvp;rs.style.display='block';}else{rs.style.display='none';}
   document.getElementById('evModalBg').classList.add('open');
   document.body.style.overflow='hidden';
   // Reset reel
