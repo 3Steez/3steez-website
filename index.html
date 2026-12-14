@@ -162,7 +162,7 @@ footer{background:var(--deep);border-top:1px solid var(--border);padding:5rem 3r
 .ev-scroll-wrap:active{cursor:grabbing}
 .ev-scroll-wrap::-webkit-scrollbar{height:2px}
 .ev-scroll-wrap::-webkit-scrollbar-thumb{background:var(--gold)}
-.ev-grid{display:flex;gap:1.25rem;width:max-content;align-items:stretch}
+.ev-grid{display:flex;gap:1.25rem;min-width:max-content;align-items:stretch;justify-content:safe center}
 .ev-card{position:relative;overflow:hidden;background:var(--card);border:1px solid rgba(255,255,255,.06);cursor:pointer;pointer-events:auto;transition:border-color .4s,transform .35s,box-shadow .4s;flex-shrink:0;width:300px;border-radius:2px;text-decoration:none;display:block}
 .ev-card:hover{border-color:rgba(201,168,76,.55);transform:translateY(-6px) scale(1.012);box-shadow:0 24px 60px rgba(0,0,0,.7)}
 .ev-flyer{width:100%;height:400px;object-fit:cover;object-position:center top;filter:brightness(.68) saturate(.85);transition:transform .65s,filter .5s;display:block;overflow:hidden}
